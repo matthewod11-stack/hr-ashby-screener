@@ -38,7 +38,7 @@ from stages.triage import run_triage
 from stages.deep_eval import run_deep_eval
 from stages.synthesize import run_synthesize
 from stages.report import run_report
-from stages.slack_summary import generate_slack_summary
+from stages.slack_summary import generate_slack_summary, generate_combined_slack_summary
 from state import (
     load_state,
     save_state,
@@ -479,6 +479,7 @@ def main():
 
     # After all roles: generate combined report if multiple roles
     if len(results) > 1:
+        combined_path = None
         try:
             from stages.report import generate_combined_report
             combined_path = generate_combined_report(results)
@@ -505,6 +506,12 @@ def main():
         except Exception:
             traceback.print_exc()
             print("  WARNING: Combined shortlist export failed (non-fatal)")
+
+        try:
+            generate_combined_slack_summary(results, combined_path)
+        except Exception:
+            traceback.print_exc()
+            print("  WARNING: Combined Slack summary generation failed (non-fatal)")
 
 
 if __name__ == "__main__":

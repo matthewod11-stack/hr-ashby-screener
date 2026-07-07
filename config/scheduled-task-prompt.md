@@ -16,6 +16,11 @@ Run the Ashby candidate ranking pipeline and post results to Slack.
 
 3. Read the Slack summary file:
    ```
+   cat data/roles/staff-backend-engineer/results/slack_summary.json
+   ```
+
+   For a multi-role `python run.py --all` run, read the combined summary:
+   ```
    cat data/results/slack_summary.json
    ```
 
@@ -23,7 +28,7 @@ Run the Ashby candidate ranking pipeline and post results to Slack.
 
 5. Attach the HTML report file (path is in `report_path` field) to the same Slack message.
 
-6. If the pipeline failed or no slack_summary.json exists, post a message:
+6. If the pipeline failed or no `slack_summary.json` exists, post a message:
    "Ashby pipeline failed to run. Check logs."
 
 ## Notes

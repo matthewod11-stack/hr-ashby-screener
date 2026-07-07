@@ -1,13 +1,16 @@
 """Generate a Slack-ready summary from synthesis results.
 
-Produces data/results/slack_summary.json with:
+Single-role runs produce data/roles/<slug>/results/slack_summary.json.
+Combined multi-role runs produce data/results/slack_summary.json.
+
+Each summary contains:
 - formatted message text (Slack mrkdwn)
 - path to HTML report for attachment
 - metadata for the scheduled task prompt
 
 This is NOT a pipeline stage — it's called by the orchestrator after Stage 5.
-The actual Slack posting is handled by the Claude Desktop scheduled task
-via the Slack MCP connector.
+The actual Slack posting is handled by an external desktop or workflow
+automation that reads the generated JSON file.
 """
 
 from __future__ import annotations

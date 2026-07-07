@@ -116,7 +116,7 @@ With `--all`, `run.py` iterates every slug from `config/roles/*.yaml` sequential
 - Do NOT hardcode a specific company or client name in prompt templates, report rendering, or scoring logic — keep the core company- and ATS-agnostic.
 - Do NOT add hard count cutoffs (top 20, top 10) — use score thresholds and tier filters.
 - Do NOT build a web server or database — this is a CLI pipeline with local file storage.
-- Do NOT add the Slack SDK or a bot token — delivery is via Claude Desktop MCP connector reading `slack_summary.py` output.
+- Do NOT add the Slack SDK or a bot token — delivery is via an external automation reading `slack_summary.py` output.
 - Do NOT add dependencies beyond what's in `requirements.txt` without justification — minimal surface area is a feature.
 - Do NOT cross role boundaries in `data/roles/<slug>/` — each role's state and output are isolated.
 

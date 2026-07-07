@@ -119,7 +119,19 @@ config/roles/     # Per-role YAML + Markdown JD (the unit of customization)
 templates/        # Jinja2 HTML report template
 ```
 
-See [`CLAUDE.md`](CLAUDE.md) for the full architecture, stage-output contract, and conventions.
+See [`ARCHITECTURE.md`](ARCHITECTURE.md) for the full architecture, stage-output contract, and conventions.
+
+## Data and privacy
+
+Real runs can process sensitive candidate data. Résumés and candidate metadata
+are sent to Anthropic for evaluation, and local outputs may include names,
+emails, résumé-derived notes, scores, interview questions, usage logs, and HTML
+reports. The repository intentionally ignores `data/`, `.env*`, PDFs, caches,
+and virtual environments so real candidate data and secrets stay out of git.
+
+The bundled demo and `examples/` data are synthetic. Before using this on a real
+hiring workflow, confirm that your organization is allowed to process candidate
+data with the configured ATS and model provider.
 
 ## License
 
@@ -127,4 +139,4 @@ See [`CLAUDE.md`](CLAUDE.md) for the full architecture, stage-output contract, a
 
 ---
 
-<sub>Built with Python and the Claude API. Developed with [Claude Code](https://claude.com/claude-code).</sub>
+<sub>Built with Python and the Claude API.</sub>
